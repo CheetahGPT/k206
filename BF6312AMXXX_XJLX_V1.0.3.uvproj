@@ -397,6 +397,16 @@
               <FilePath>.\User\Touch_MCU_Init.c</FilePath>
             </File>
             <File>
+              <FileName>hardware_drv.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\hardware_drv.c</FilePath>
+            </File>
+            <File>
+              <FileName>hardware_drv.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\hardware_drv.h</FilePath>
+            </File>
+            <File>
               <FileName>ctk_serv.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\ctk_serv.c</FilePath>

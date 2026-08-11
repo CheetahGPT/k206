@@ -1,4 +1,5 @@
 #include "Config.h"
+#include "hardware_drv.h"
 
 
 #if (ExtInt0_EN|ExtInt1_EN|ExtInt2_EN)
@@ -300,6 +301,7 @@ void ExtInt3_Init(uchar TriggerMode,ulong Int3_X_Sel)
 void Ext3_ISR() interrupt 18 
 {
 	INT3_INT_FLAG_CLR;//清除INT2中断标志
+	Flowmeter_PulseISR();
 	
 //	if((DATAB&0x01))//PB0引脚为高电平时，读IO电平状态
 //	{

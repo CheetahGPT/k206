@@ -1,6 +1,7 @@
 #include "Config.h"
 #include "uart_proto.h"
 #include "display_serv.h"
+#include "hardware_drv.h"
 
 #if Timer0_EN
 uchar TH0_Reload = 0;
@@ -97,6 +98,7 @@ void Timer0_ISR() interrupt 1
 	TL0 = TL0+TL0_Reload;
 	T0_INT_FLAG_CLR;//���Timer0�жϱ�־ 
 	
+	Hardware_1msTick();
 	t0_cnt++;
 	if(t0_cnt>=20)
 	{

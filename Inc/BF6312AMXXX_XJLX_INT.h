@@ -5,8 +5,8 @@
 #define	ExtInt0_EN     0             //外部中断0使能配置		 			1:使能编译，0:不使能编译
 #define	ExtInt1_EN     0             //外部中断1使能配置		 			1:使能编译，0:不使能编译
 #define	ExtInt2_EN     0             //外部中断2使能配置		 			1:使能编译，0:不使能编译
-#define	ExtInt3_EN     0             //外部中断3使能配置		 			1:使能编译，0:不使能编译
-#define ExtInt3_SEL    0x00000000    //INT3_X对应的bit0~bit22位为1选择为中断功能，INT3_X共用一个中断向量，同一时刻只有一个中断输入信号有效，使用后需要释放。
+#define	ExtInt3_EN     1             //外部中断3使能配置		 			1:使能编译，0:不使能编译
+#define ExtInt3_SEL    0x00000001    //INT3_X对应的bit0~bit22位为1选择为中断功能，INT3_X共用一个中断向量，同一时刻只有一个中断输入信号有效，使用后需要释放。
 
 
 #define INT0_FUN_SET(x)     {TRISD |= 0x08;PERIPH_IO_SEL &= ~(0x01);PERIPH_IO_SEL |= (0x01&(x<<0));}//0选择为IO口功能，1选择为INT中断功能 

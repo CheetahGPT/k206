@@ -4,6 +4,7 @@
 #include "display_serv.h"
 #include "app.h"
 #include "test.h"
+#include "hardware_drv.h"
 
 bit t20ms_flag=0;
 uchar t0_cnt=0;
@@ -11,12 +12,14 @@ uchar t0_cnt=0;
 void main(void)
 {	
 	MCU_Init();
+	Hardware_Init();
 	App_Init();
 	//Test_Init();
 	
 	while(1)
 	{	
 	   WDT_CTRL = 7;
+		Flowmeter_check();
 	
 		#if SNS_NUM	
 			#ifdef VolDet_EN

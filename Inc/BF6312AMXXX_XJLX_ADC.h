@@ -2,7 +2,7 @@
 #define __BF6312AMXXX_XJLX_ADC_H__
 
 /******************************************ADC参数配置************************************/
-#define ADC_NUM    0    //ADC26_VIN固定开启,所以ADC_NUM>=2，ADC_NUM<=26，ADC_NUM = ADC_IN + N*ADCXX。
+#define ADC_NUM    3    //ADC26_VIN固定开启,所以ADC_NUM>=2，ADC_NUM<=26，ADC_NUM = ADC_IN + N*ADCXX。
 /*********ADC开启关闭 OPEN-CLOSE********/
 #define ADC_00 CLOSE
 #define ADC_01 CLOSE
@@ -14,7 +14,7 @@
 #define ADC_07 CLOSE
 
 #define ADC_08 CLOSE
-#define ADC_09 CLOSE
+#define ADC_09 OPEN
 #define ADC_10 CLOSE
 #define ADC_11 CLOSE
 #define ADC_12 CLOSE
@@ -22,7 +22,7 @@
 #define ADC_14 CLOSE
 #define ADC_15 CLOSE
 
-#define ADC_16 CLOSE
+#define ADC_16 OPEN
 #define ADC_17 CLOSE
 #define ADC_18 CLOSE
 #define ADC_19 CLOSE
