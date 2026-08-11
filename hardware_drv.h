@@ -10,6 +10,7 @@
 
 #define FLOWMETER_TIMEOUT_MS           80U
 #define FLOWMETER_PULSES_PER_LITER     360U
+#define FLOWMETER_PULSES_PER_ML_X100   36U
 
 #define FLOWMETER_STOP_NONE            0U
 #define FLOWMETER_STOP_TIMEOUT         1U
@@ -52,6 +53,8 @@ void Flowmeter_PulseISR(void);
 void Flowmeter_1msTick(void);
 void Flowmeter_ResetCount(void);
 uint Flowmeter_GetPulseCount(void);
+uint Flowmeter_PulsesToVolumeMl(uint pulse_count);
+uint Flowmeter_GetVolumeMl(void);
 void Flowmeter_SetTargetPulses(uint target_pulses);
 void Flowmeter_SetCupSize(uchar cup_size);
 void Flowmeter_Start(void);

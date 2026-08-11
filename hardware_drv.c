@@ -324,6 +324,24 @@ uint Flowmeter_GetPulseCount(void)
     return pulse_count;
 }
 
+uint Flowmeter_PulsesToVolumeMl(uint pulse_count)
+{
+    ulong volume_ml;
+
+    volume_ml = ((ulong)pulse_count * 100UL) /
+                (ulong)FLOWMETER_PULSES_PER_ML_X100;
+    if(volume_ml > 0xFFFFUL)
+    {
+        volume_ml = 0xFFFFUL;
+    }
+    return (uint)volume_ml;
+}
+
+uint Flowmeter_GetVolumeMl(void)
+{
+    return Flowmeter_PulsesToVolumeMl(Flowmeter_GetPulseCount());
+}
+
 void Flowmeter_SetTargetPulses(uint target_pulses)
 {
     uchar irq_state;
