@@ -407,6 +407,16 @@
               <FilePath>.\hardware_drv.h</FilePath>
             </File>
             <File>
+              <FileName>testmodule.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\testmodule.c</FilePath>
+            </File>
+            <File>
+              <FileName>testmodule.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\testmodule.h</FilePath>
+            </File>
+            <File>
               <FileName>ctk_serv.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\ctk_serv.c</FilePath>

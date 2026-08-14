@@ -5,6 +5,7 @@
 #include "app.h"
 #include "test.h"
 #include "hardware_drv.h"
+#include "testmodule.h"
 
 bit t20ms_flag=0;
 uchar t0_cnt=0;
@@ -13,7 +14,11 @@ void main(void)
 {	
 	MCU_Init();
 	Hardware_Init();
+	#if TESTMODULE_ENABLE
+	TestModule_Init();
+	#else
 	App_Init();
+	#endif
 	//Test_Init();
 	
 	while(1)
@@ -38,6 +43,9 @@ void main(void)
 
 			CTK_Poll();
 			
+			#if TESTMODULE_ENABLE
+			TestModule_20msTick();
+			#else
 			if(com_rec_owertimes>=150)
 			{
 				com_rec_cnt=0;
@@ -51,6 +59,7 @@ void main(void)
 			}
 
 			App_20msTick();
+			#endif
 
 			if(disdata_send_flag==1)
 			{
